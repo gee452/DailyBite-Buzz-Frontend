@@ -5,6 +5,7 @@ import Services from './pages/Services.vue'
 import Gallery from './pages/Gallery.vue'
 import About from './pages/About.vue'
 
+
 const routes = [
   { path: '/', name: 'Home', component: Home },
   { path: '/products', name: 'Products', component: Products },
