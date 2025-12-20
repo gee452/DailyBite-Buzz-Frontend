@@ -27,7 +27,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import axios from "axios";
-import { API_URL } from "@/config";
+import { API_URL } from "../config";
 
 const services = ref([]);
 const loading = ref(true);
