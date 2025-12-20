@@ -19,17 +19,19 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import axios from "axios";
+import { API_URL } from "@/config";
 
 const gallery = ref([]);
 const loading = ref(true);
 
-function getImageUrl(path) {
-  return path.startsWith("http") ? path : `/img/${path.split("/").pop()}`;
+// just return relative path, Netlify serves public/ automatically
+function getImageUrl(filename) {
+  return `/img/${filename}`;
 }
 
 onMounted(async () => {
   try {
-    const res = await axios.get("http://localhost:5000/api/gallery");
+    const res = await axios.get(`${API_URL}/api/gallery`); // fetch data from backend
     gallery.value = res.data;
   } catch (err) {
     console.error("Failed to fetch gallery:", err);
@@ -38,6 +40,8 @@ onMounted(async () => {
   }
 });
 </script>
+
+
 
 
 <style scoped>

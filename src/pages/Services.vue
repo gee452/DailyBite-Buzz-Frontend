@@ -13,6 +13,7 @@
         class="service-card"
       >
         <img :src="getImageUrl(service.img)" :alt="service.name" class="service-img" />
+        
         <div class="service-info">
           <h3 class="service-name">{{ service.name }}</h3>
           <p class="service-price">{{ service.price }}</p>
@@ -26,17 +27,18 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import axios from "axios";
+import { API_URL } from "@/config";
 
 const services = ref([]);
 const loading = ref(true);
 
-function getImageUrl(path) {
-  return path.startsWith("http") ? path : `/img/${path.split("/").pop()}`;
+function getImageUrl(filename) {
+  return `/img/${filename}`; // frontend relative path
 }
 
 onMounted(async () => {
   try {
-    const res = await axios.get("http://localhost:5000/api/services");
+    const res = await axios.get(`${API_URL}/api/services`); // backend for data
     services.value = res.data;
   } catch (err) {
     console.error("Failed to fetch services:", err);
@@ -45,6 +47,8 @@ onMounted(async () => {
   }
 });
 </script>
+
+
 
 <style scoped>
 .services{

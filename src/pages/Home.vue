@@ -26,15 +26,31 @@
   </section>
 </template>
 
-<script setup>
-// no logic needed yet
+<script >
+import { API_URL } from "@/config";
+
+export default {
+  data() {
+    return {
+      products: []
+    };
+  },
+  mounted() {
+    fetch(`${API_URL}/api/products`)
+      .then(res => res.json())
+      .then(data => {
+        this.products = data;
+      })
+      .catch(err => console.error(err));
+  }
+};
 </script>
 
 <style scoped>
 .hero-section {
   height: 100vh;
   width: 100vw;
-  background-color: #412f26; /* your main background */
+  background-color: #412f26; 
   display: flex;
   flex-direction: column;
   position: relative;
