@@ -7,11 +7,7 @@
 
     <div v-else class="d-flex flex-wrap justify-content-center gap-4">
       
-      <div
-        v-for="service in services"
-        :key="service.id"
-        class="service-card"
-      >
+      <div v-for="service in services" :key="service.id" class="service-card">
         <img :src="getImageUrl(service.img)" :alt="service.name" class="service-img" />
         
         <div class="service-info">
